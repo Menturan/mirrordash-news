@@ -97,7 +97,8 @@ async def test_render_missing_feeds():
         error="No feeds configured",
         items=[],
         layout="list",
-        scroll_speed="auto"
+        scroll_speed="auto",
+        size="small"
     )
 
 @pytest.mark.asyncio
@@ -129,6 +130,7 @@ async def test_layout_and_scroll_speed():
         show_preamble=True,
         layout="slide_up",
         scroll_speed="slow",
+        size="small",
         error=None
     )
 
@@ -213,3 +215,11 @@ def test_news_fades_its_overflow_by_default_because_the_looks_rotate_themselves(
     import mirrordash_news
     schema = json.loads((Path(mirrordash_news.__file__).parent / "config_schema.json").read_text())
     assert schema["properties"]["overflow"] == {"default": "fade"}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("size, shown", [("large", "large"), ("bogus", "small"), (None, "small")])
+async def test_text_size(size, shown):
+    html = await render_real({} if size is None else {"size": size})
+    assert f"news--{shown}" in html.split("<style>")[0]
+    assert f".news--{shown} {{ --news-scale:" in html

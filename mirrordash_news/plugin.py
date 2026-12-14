@@ -98,6 +98,9 @@ BUILTIN_FEED_MAP = {
 
 LAYOUTS = ("list", "slide_up", "fade_one", "fade_page")
 
+SIZES = ("xsmall", "small", "medium", "large", "xlarge")  # the text's scale in widget.html; small is 1
+
+
 class NewsModule:
     def __init__(self, config):
         self.config = config
@@ -112,6 +115,8 @@ class NewsModule:
         mode = config.get("layout", "list")
         self.layout = mode if mode in LAYOUTS else "list"
         self.scroll_speed = config.get("scroll_speed", "auto")
+        size = config.get("size", "small")
+        self.size = size if size in SIZES else "small"
         
         logger.info(f"Initializing {self.name} module")
 
@@ -163,7 +168,8 @@ class NewsModule:
                 error=self.translate("no_feeds", "No feeds configured"),
                 items=[],
                 layout=self.layout,
-                scroll_speed=self.scroll_speed
+                scroll_speed=self.scroll_speed,
+                size=self.size
             )
 
         try:
@@ -174,6 +180,7 @@ class NewsModule:
                 show_preamble=show_preamble,
                 layout=self.layout,
                 scroll_speed=self.scroll_speed,
+                size=self.size,
                 error=self.translate("error_fetching", "Error loading news") if len(news_items) == 0 else None
             )
         except Exception as fetch_err:
@@ -183,5 +190,6 @@ class NewsModule:
                 items=[],
                 error=self.translate("error_fetching", "Error loading news"),
                 layout=self.layout,
-                scroll_speed=self.scroll_speed
+                scroll_speed=self.scroll_speed,
+                size=self.size
             )

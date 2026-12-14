@@ -17,6 +17,26 @@
       "title": "Show preamble",
       "description": "Show a brief summary description under the headline."
     },
+    "size": {
+      "type": "string",
+      "default": "small",
+      "enum": [
+        "xsmall",
+        "small",
+        "medium",
+        "large",
+        "xlarge"
+      ],
+      "enum_titles": [
+        "Extra small",
+        "Small",
+        "Medium",
+        "Large",
+        "Extra large"
+      ],
+      "title": "Text size",
+      "description": "How large the headlines and their preambles are."
+    },
     "builtin_feeds": {
       "type": "array",
       "title": "Built-in feeds",
