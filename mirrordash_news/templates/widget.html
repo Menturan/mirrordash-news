@@ -9,7 +9,7 @@
     {% endif %}
 </div>
 {% endmacro %}
-<div class="news-container{% if layout != 'list' %} news-rotating{% endif %}">
+<div class="news-container news--{{ size or 'small' }}{% if layout != 'list' %} news-rotating{% endif %}">
     {% if show_header and (not error or items) %}
         <h2 class="module-header">{{ heading or translations.get("title", "Latest News") }}</h2>
     {% endif %}
@@ -108,6 +108,13 @@
     max-width: 100%;
 }
 
+/* Text size (the size setting): scales the text, not the gaps */
+.news--xsmall { --news-scale: 0.75; }
+.news--small { --news-scale: 1; }
+.news--medium { --news-scale: 1.3; }
+.news--large { --news-scale: 1.7; }
+.news--xlarge { --news-scale: 2.2; }
+
 /* The rotating looks measure how much fits, so they stop at the card's largest height themselves */
 .news-rotating {
     max-height: var(--md-card-max-height, 50vh);
@@ -170,7 +177,7 @@
 }
 
 .news-source {
-    font-size: 11px;
+    font-size: calc(11px * var(--news-scale, 1));
     font-weight: 600;
     color: var(--color-dimmed-charcoal, #666666);
     text-transform: uppercase;
@@ -178,7 +185,7 @@
 }
 
 .news-headline {
-    font-size: 15px;
+    font-size: calc(15px * var(--news-scale, 1));
     font-weight: 500;
     line-height: 1.35;
     color: var(--color-high-contrast, #ffffff);
@@ -187,7 +194,7 @@
 }
 
 .news-preamble {
-    font-size: 13px;
+    font-size: calc(13px * var(--news-scale, 1));
     font-weight: 300;
     line-height: 1.4;
     color: var(--color-standard-gray, #999999);
