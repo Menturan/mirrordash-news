@@ -40,7 +40,7 @@
     "builtin_feeds": {
       "type": "array",
       "title": "Built-in feeds",
-      "description": "Select from our list of pre-configured Swedish and International news feeds.",
+      "description": "Ready-made Swedish and international feeds.",
       "default": [
         "bbc_news"
       ],
@@ -132,7 +132,8 @@
       "type": "integer",
       "default": 600,
       "title": "Update interval",
-      "description": "Time to wait between feed updates (600 seconds = 10 minutes).",
+      "description": "Time between feed updates.",
+      "help": "600 seconds (10 minutes) is the default.",
       "unit": "s"
     },
     "overflow": {"default": "fade"}
