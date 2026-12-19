@@ -93,6 +93,10 @@ BUILTIN_FEED_MAP = {
     "expressen_nyheter": {
         "name": "Expressen",
         "url": "https://feeds.expressen.se/nyheter/"
+    },
+    "omni": {
+        "name": "Omni",
+        "url": "https://omni.se/rss.xml"
     }
 }
 
