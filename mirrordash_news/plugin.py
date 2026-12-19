@@ -99,6 +99,7 @@ BUILTIN_FEED_MAP = {
 LAYOUTS = ("list", "slide_up", "fade_one", "fade_page")
 
 SIZES = ("xsmall", "small", "medium", "large", "xlarge")  # the text's scale in widget.html; small is 1
+ALIGNS = ("left", "center", "right")
 
 
 class NewsModule:
@@ -117,6 +118,8 @@ class NewsModule:
         self.scroll_speed = config.get("scroll_speed", "auto")
         size = config.get("size", "small")
         self.size = size if size in SIZES else "small"
+        align = config.get("align", "left")
+        self.align = align if align in ALIGNS else "left"
         
         logger.info(f"Initializing {self.name} module")
 
@@ -169,7 +172,8 @@ class NewsModule:
                 items=[],
                 layout=self.layout,
                 scroll_speed=self.scroll_speed,
-                size=self.size
+                size=self.size,
+                align=self.align
             )
 
         try:
@@ -181,6 +185,7 @@ class NewsModule:
                 layout=self.layout,
                 scroll_speed=self.scroll_speed,
                 size=self.size,
+                align=self.align,
                 error=self.translate("error_fetching", "Error loading news") if len(news_items) == 0 else None
             )
         except Exception as fetch_err:
@@ -191,5 +196,6 @@ class NewsModule:
                 error=self.translate("error_fetching", "Error loading news"),
                 layout=self.layout,
                 scroll_speed=self.scroll_speed,
-                size=self.size
+                size=self.size,
+                align=self.align
             )
