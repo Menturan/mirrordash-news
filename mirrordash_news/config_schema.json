@@ -51,7 +51,7 @@
         "Right"
       ],
       "title": "Text alignment",
-      "description": "Which side the heading, headlines and preambles line up with."
+      "description": "Which side the text lines up with."
     },
     "builtin_feeds": {
       "type": "array",
