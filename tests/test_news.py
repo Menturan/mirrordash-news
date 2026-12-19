@@ -98,7 +98,8 @@ async def test_render_missing_feeds():
         items=[],
         layout="list",
         scroll_speed="auto",
-        size="small"
+        size="small",
+        align="left"
     )
 
 @pytest.mark.asyncio
@@ -131,6 +132,7 @@ async def test_layout_and_scroll_speed():
         layout="slide_up",
         scroll_speed="slow",
         size="small",
+        align="left",
         error=None
     )
 
@@ -223,3 +225,11 @@ async def test_text_size(size, shown):
     html = await render_real({} if size is None else {"size": size})
     assert f"news--{shown}" in html.split("<style>")[0]
     assert f".news--{shown} {{ --news-scale:" in html
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("align, shown", [("center", "center"), ("right", "right"), ("bogus", "left"), (None, "left")])
+async def test_text_alignment(align, shown):
+    html = await render_real({} if align is None else {"align": align})
+    assert f"news--small news--{shown}" in html.split("<style>")[0]
+    assert shown == "left" or f".news--{shown} {{ text-align: {shown}; }}" in html

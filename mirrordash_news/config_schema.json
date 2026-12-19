@@ -37,6 +37,22 @@
       "title": "Text size",
       "description": "How large the headlines and their preambles are."
     },
+    "align": {
+      "type": "string",
+      "default": "left",
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ],
+      "enum_titles": [
+        "Left",
+        "Center",
+        "Right"
+      ],
+      "title": "Text alignment",
+      "description": "Which side the heading, headlines and preambles line up with."
+    },
     "builtin_feeds": {
       "type": "array",
       "title": "Built-in feeds",
