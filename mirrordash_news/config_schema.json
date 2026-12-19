@@ -68,7 +68,8 @@
           "nyt_homepage",
           "sr_ekot",
           "aftonbladet_nyheter",
-          "expressen_nyheter"
+          "expressen_nyheter",
+          "omni"
         ]
       },
       "uniqueItems": true

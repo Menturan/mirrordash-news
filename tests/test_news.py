@@ -164,6 +164,13 @@ async def test_builtin_feeds_resolution():
     assert called_feeds[2]["url"] == "http://localhost/custom.xml"
 
 
+def test_every_built_in_feed_can_be_chosen():
+    import json
+    from mirrordash_news.plugin import BUILTIN_FEED_MAP
+    schema = json.loads((Path(__file__).parents[1] / "mirrordash_news/config_schema.json").read_text())
+    assert schema["properties"]["builtin_feeds"]["items"]["enum"] == list(BUILTIN_FEED_MAP)
+
+
 def test_no_never_ending_animation():
     # A never-ending CSS animation redraws the screen 60 times a second and keeps the Pi warm: the list steps instead
     assert "infinite" not in (Path(__file__).parents[1] / "mirrordash_news/templates/widget.html").read_text()
